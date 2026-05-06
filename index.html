@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>李长杰 · 全栈开发工程师 | 个人简历</title>
+    <!-- 引入Font Awesome 6 免费图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 引入Google Fonts现代字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        /* 主容器 - 卡片式布局 */
+        .resume-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* 左右两栏网格布局 */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 34% 66%;
+        }
+
+        /* ========== 左侧面板 (深色典雅风格) ========== */
+        .sidebar {
+            background: linear-gradient(145deg, #0f172a 0%, #111827 100%);
+            color: #e2e8f0;
+            padding: 2rem 1.8rem;
+            height: 100%;
+        }
+
+        /* 头像 / 姓名首字母 */
+        .avatar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .avatar-circle {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3);
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+        .avatar-circle span {
+            font-size: 3rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .name-side {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+        .name-side h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.3rem;
+            letter-spacing: 1px;
+        }
+        .job-tag {
+            display: inline-block;
+            background: rgba(59,130,246,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #a5f3fc;
+            border: 1px solid rgba(59,130,246,0.5);
+        }
+
+        /* 联系信息 */
+        .contact-info {
+            margin: 1.8rem 0;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding: 1.2rem 0;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.85rem;
+            margin-bottom: 0.9rem;
+            word-break: break-all;
+        }
+        .contact-item i {
+            width: 24px;
+            color: #60a5fa;
+            font-size: 1rem;
+        }
+        .contact-item a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .contact-item a:hover {
+            color: #60a5fa;
+        }
+
+        /* 技能分类区块 */
+        .skill-section {
+            margin: 1.6rem 0;
+        }
+        .skill-title {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 1.2rem 0 0.8rem 0;
+            color: #f1f5f9;
+            border-left: 3px solid #3b82f6;
+            padding-left: 0.7rem;
+        }
+        .skill-badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .skill-badge {
+            background: rgba(255,255,255,0.08);
+            border-radius: 30px;
+            padding: 0.25rem 0.9rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #cbd5e6;
+            transition: 0.2s;
+            border: 0.5px solid rgba(255,255,255,0.2);
+        }
+        .skill-badge:hover {
+            background: #3b82f6;
+            color: white;
+        }
+        .soft-text {
+            background: rgba(59,130,246,0.1);
+            border-radius: 12px;
+            padding: 0.8rem;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+            line-height: 1.4;
+            border-left: 3px solid #60a5fa;
+        }
+
+        /* ========== 右侧主内容 ========== */
+        .main-content {
+            background: #ffffff;
+            padding: 2rem 2rem 2rem 2rem;
+        }
+        .section {
+            margin-bottom: 2rem;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .section-header i {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            background: #eff6ff;
+            padding: 0.4rem;
+            border-radius: 12px;
+        }
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* 教育信息卡片 */
+        .edu-card {
+            background: #f8fafc;
+            padding: 1rem 1.2rem;
+            border-radius: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+        .edu-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .edu-date {
+            color: #3b82f6;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+        .course-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.8rem 0;
+        }
+        .course-tag {
+            background: #eef2ff;
+            color: #1e40af;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+        }
+        .honor-text {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            color: #334155;
+        }
+
+        /* 项目经历卡片 */
+        .project-card {
+            background: #fefefe;
+            border: 1px solid #eef2f6;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-bottom: 1.4rem;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .project-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 8px 20px -8px rgba(0,0,0,0.08);
+        }
+        .project-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.6rem;
+        }
+        .project-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .project-stack {
+            font-size: 0.7rem;
+            background: #eef2ff;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            color: #2563eb;
+            font-weight: 500;
+        }
+        .project-desc {
+            margin-top: 0.6rem;
+            padding-left: 0rem;
+            list-style-type: none;
+        }
+        .project-desc li {
+            font-size: 0.88rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            gap: 0.6rem;
+            align-items: baseline;
+        }
+        .project-desc li i {
+            color: #3b82f6;
+            font-size: 0.75rem;
+            margin-top: 0.2rem;
+            min-width: 18px;
+        }
+        .tech-highlight {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.7rem;
+        }
+        .tech-highlight span {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        /* 其他实践和自我评价 */
+        .practice-list {
+            background: #f9f9fc;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .practice-item {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.88rem;
+        }
+        .self-eval {
+            background: #f0f9ff;
+            padding: 1rem 1.2rem;
+            border-radius: 1rem;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+        .link-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 0.6rem;
+        }
+        .link-btn {
+            background: #eef2ff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #1e40af;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .link-btn i {
+            font-size: 0.9rem;
+        }
+        .link-btn:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #e2e8f0, transparent);
+        }
+        .footnote {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 860px) {
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                padding: 1.8rem;
+            }
+            .main-content {
+                padding: 1.6rem;
+            }
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .avatar-circle {
+                width: 90px;
+                height: 90px;
+            }
+            .avatar-circle span {
+                font-size: 2.5rem;
+            }
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .sidebar {
+                break-inside: avoid;
+            }
+            .project-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="resume-container">
+    <div class="resume-grid">
+        <!-- 左侧：个人信息 + 专业技能 -->
+        <aside class="sidebar">
+            <div class="avatar">
+                <div class="avatar-circle">
+                    <span>李</span>
+                </div>
+            </div>
+            <div class="name-side">
+                <h1>李长杰</h1>
+                <div class="job-tag">全栈开发 / AI应用开发 / 前端开发</div>
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-item"><i class="fas fa-venus-mars"></i> <span>男 · 年龄 XX</span></div>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i> <span>138XXXX8888</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:xxx@163.com">xxx@163.com</a></div>
+                <div class="contact-item"><i class="fas fa-briefcase"></i> <span>求职意向：全栈开发工程师 / AI应用开发工程师 / 前端开发工程师</span></div>
+            </div>
+
+            <!-- 专业技能分类展示（紧凑+标签） -->
+            <div class="skill-section">
+                <div class="skill-title"><i class="fas fa-code"></i> 前端技术栈</div>
+                <div class="skill-badge-group">
+                    <span class="skill-badge">HTML5/CSS3/JS/TS</span><span class="skill-badge">Vue3+Pinia</span><span class="skill-badge">React</span>
+                    <span class="skill-badge">Electron</span><span class="skill-badge">Uniapp</span><span class="skill-badge">Nuxt</span>
+                    <span class="skill-badge">ECharts/DataV</span><span class="skill-badge">G6/D3.js/Three.js</span>
+                    <span class="skill-badge">Mermaid/SVG/Canvas</span><span class="skill-badge">Mock(json-server)</span>
+                </div>
+
+                <div class="skill-title"><i class="fas fa-microchip"></i> AI与知识库</div>
+                <div class="skill-badge-group">
+                    <span class="skill-badge">LangChain</span><span class="skill-badge">RAG知识库</span>
+                    <span class="skill-badge">CodeBuddy / Trae</span><span class="skill-badge">Claude Code</span>
+                    <span class="skill-badge">MCP / Skill</span><span class="skill-badge">AI原型设计</span>
+                </div>
+
+                <div class="skill-title"><i class="fas fa-server"></i> 后端与数据库</div>
+                <div class="skill-badge-group">
+                    <span class="skill-badge">Spring Boot</span><span class="skill-badge">MyBatis-Plus</span>
+                    <span class="skill-badge">Koa2 / Express</span><span class="skill-badge">REST API</span>
+                    <span class="skill-badge">MySQL / Redis</span><span class="skill-badge">MySQL Workbench</span>
+                </div>
+
+                <div class="skill-title"><i class="fas fa-mobile-alt"></i> 移动端 & 工程化</div>
+                <div class="skill-badge-group">
+                    <span class="skill-badge">OpenHarmony(ArkTS)</span><span class="skill-badge">Android(Java)</span>
+                    <span class="skill-badge">Git/GitHub/Gitee</span><span class="skill-badge">Docker</span>
+                    <span class="skill-badge">全栈部署 / 错误调试</span>
+                </div>
+
+                <div class="soft-text">
+                    <i class="fas fa-brain" style="margin-right: 6px;"></i> <strong>软实力</strong><br>
+                    极强的学习能力与新技术接受能力，快速上手LangChain、知识库等前沿技术；日常通过AI工具辅助开发，关注AI工程化与可视化最佳实践。
+                </div>
+            </div>
+        </aside>
+
+        <!-- 右侧主要内容：教育背景、项目经历、实践、自我评价等 -->
+        <main class="main-content">
+            <!-- 教育背景 -->
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>教育背景</h2>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-title">
+                        大连东软信息学院 · 计算机科学与技术专业  <span class="edu-date">2021.09 - 2025.06</span>
+                    </div>
+                    <div class="course-list">
+                        <span class="course-tag">数据结构</span><span class="course-tag">Java/Python/C</span>
+                        <span class="course-tag">数据库</span><span class="course-tag">计算机网络</span>
+                        <span class="course-tag">OpenHarmony开发</span><span class="course-tag">互联网应用开发技术</span>
+                        <span class="course-tag">高级网页设计</span><span class="course-tag">Web架构</span>
+                    </div>
+                    <div class="honor-text">
+                        📊 GPA：3.6/4.0 · 专业排名前15%<br>
+                        🏆 荣誉：校级二等奖学金（2022-2023）、三等奖学金（2023-2024）、优秀学生干部、创新创业先进个人
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目经历 (精选4项) -->
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-laptop-code"></i>
+                    <h2>项目经历</h2>
+                </div>
+
+                <!-- 项目1 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-name">智能知识库问答助手</span>
+                        <span class="project-stack">AI + 全栈</span>
+                    </div>
+                    <div class="project-stack" style="background:#e6f7ec; margin-bottom:0.5rem;">2024.09 - 至今 | LangChain + Koa2 + MySQL + Redis + Vue3 + G6/Three.js</div>
+                    <ul class="project-desc">
+                        <li><i class="fas fa-caret-right"></i> 基于LangChain搭建RAG知识库，支持文档上传、切片、向量检索，集成大模型实现智能问答。</li>
+                        <li><i class="fas fa-caret-right"></i> 后端Koa2提供API，Redis缓存高频问答；前端Vue3实现对话界面。</li>
+                        <li><i class="fas fa-caret-right"></i> 可视化亮点：使用G6绘制知识图谱，Three.js构建3D节点关系图，直观展示文档关联。</li>
+                        <li><i class="fas fa-caret-right"></i> 使用json-server模拟早期API原型，加速前后端联调，集成RAG最佳实践。</li>
+                    </ul>
+                    <div class="tech-highlight"><span>LangChain</span><span>RAG</span><span>Three.js</span><span>Koa2</span><span>G6</span></div>
+                </div>
+
+                <!-- 项目2 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-name">智慧校园数据大屏系统</span>
+                        <span class="project-stack">全栈 + 数据可视化</span>
+                    </div>
+                    <div class="project-stack" style="background:#e6f7ec; margin-bottom:0.5rem;">2024.07 - 2024.10 | Spring Boot + MyBatis-Plus + MySQL + Redis + Vue3 + ECharts/DataV/G6/D3</div>
+                    <ul class="project-desc">
+                        <li><i class="fas fa-caret-right"></i> 后端Spring Boot + MyBatis-Plus开发数据API，Redis缓存热点数据，保证大屏实时性。</li>
+                        <li><i class="fas fa-caret-right"></i> 搭建数据大屏，集成多种可视化库：ECharts（实时人流量折线图）、DataV（数字翻牌/边框）、G6（设备拓扑图）、D3.js（自定义关系网络）。</li>
+                        <li><i class="fas fa-caret-right"></i> MySQL Workbench进行数据库设计；json-server模拟设备数据源进行前期开发，高效交付。</li>
+                    </ul>
+                    <div class="tech-highlight"><span>Spring Boot</span><span>ECharts/DataV</span><span>D3.js</span><span>Redis</span><span>数据大屏</span></div>
+                </div>
+
+                <!-- 项目3 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-name">京东电商网站仿制 + 小程序版</span>
+                        <span class="project-stack">前端 + 小程序</span>
+                    </div>
+                    <div class="project-stack" style="background:#e6f7ec; margin-bottom:0.5rem;">2024.02 - 2024.04 | Vue3 + Pinia + TypeScript + Uniapp + Nuxt + Canvas/SVG</div>
+                    <ul class="project-desc">
+                        <li><i class="fas fa-caret-right"></i> 仿制京东PC/移动端网页，使用Uniapp跨端开发微信小程序，复用核心代码，实现多端适配。</li>
+                        <li><i class="fas fa-caret-right"></i> 数据可视化亮点：Canvas绘制商品热度雷达图，SVG实现优惠券进度条动画，提升交互体验。</li>
+                        <li><i class="fas fa-caret-right"></i> 使用json-server搭建mock API，独立完成前后端数据模拟，保障敏捷开发。</li>
+                    </ul>
+                    <div class="tech-highlight"><span>Vue3/TS</span><span>Uniapp</span><span>Nuxt</span><span>Canvas/SVG</span><span>Pinia</span></div>
+                </div>
+
+                <!-- 项目4 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-name">OpenHarmony智能备忘录</span>
+                        <span class="project-stack">鸿蒙 + ArkTS</span>
+                    </div>
+                    <div class="project-stack" style="background:#e6f7ec; margin-bottom:0.5rem;">2024.03 - 2024.06 | OpenHarmony + ArkTS + Canvas + DevEco Studio</div>
+                    <ul class="project-desc">
+                        <li><i class="fas fa-caret-right"></i> 采用ArkTS声明式开发范式构建鸿蒙原生应用，实现备忘录增删改查、分类标签及定时提醒。</li>
+                        <li><i class="fas fa-caret-right"></i> 集成Canvas手写涂鸦，用户可为笔记添加手绘示意图，增强记录自由度。</li>
+                        <li><i class="fas fa-caret-right"></i> 获得课程优秀设计奖，展示了鸿蒙开发与图形绘制能力，技术报告评审全优。</li>
+                    </ul>
+                    <div class="tech-highlight"><span>OpenHarmony</span><span>ArkTS</span><span>Canvas</span><span>本地存储</span></div>
+                </div>
+                <div class="footnote" style="text-align:left; margin-top:-8px;"><i class="fas fa-info-circle"></i> 注：可根据岗位选择3个重点项目展示，此处列出4个以体现技术广度与全栈可视化深度。</div>
+            </div>
+
+            <!-- 其他实践与成果 -->
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-users"></i>
+                    <h2>实践与成果</h2>
+                </div>
+                <div class="practice-list">
+                    <div class="practice-item"><i class="fas fa-chalkboard-user" style="color:#3b82f6;"></i> <strong>班级学习委员</strong> – 组织编程小组，班级专业通过率提升至98%</div>
+                    <div class="practice-item"><i class="fas fa-lightbulb"></i> <strong>SOVO大学生创业中心成员</strong> – 参与项目孵化，组织AI编程讲座</div>
+                    <div class="practice-item"><i class="fab fa-github"></i> <strong>个人开源</strong> – GitHub维护“AI-tools”仓库，收录LangChain代码片段、json-server配置模板及MCP示例</div>
+                    <div class="practice-item"><i class="fas fa-chart-line"></i> <strong>持续学习</strong> – 每周跟进AI工程化/前端可视化动态，关注数据可视化最佳实践</div>
+                </div>
+            </div>
+
+            <!-- 自我评价 -->
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-user-astronaut"></i>
+                    <h2>自我评价</h2>
+                </div>
+                <div class="self-eval">
+                    大连东软信息学院科班出身，具备扎实的全栈开发能力与强烈的技术热情。前端方面熟练使用Vue/React/Uniapp，擅长数据大屏及数据可视化（ECharts/DataV/G6/D3/Three.js等）的集成应用。AI方向能基于LangChain快速搭建知识库，并利用CodeBuddy等AI工具提升开发效率。后端掌握Spring Boot + MyBatis + Redis，熟悉Koa2及Mock方案（json-server）。对新事物接受能力极强，乐于探索前沿技术并落地。善于团队协作与错误调试，致力于成为懂业务、能落地的全栈+AI工程师。
+                </div>
+            </div>
+
+            <!-- 附件 / 作品链接 -->
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-paperclip"></i>
+                    <h2>作品与链接</h2>
+                </div>
+                <div class="link-group">
+                    <a href="#" class="link-btn"><i class="fab fa-github"></i> GitHub: github.com/lichangjie</a>
+                    <a href="#" class="link-btn"><i class="fas fa-video"></i> 鸿蒙备忘录演示视频</a>
+                    <a href="#" class="link-btn"><i class="fas fa-chart-simple"></i> 数据大屏在线Demo（示例）</a>
+                </div>
+                <div class="footnote" style="margin-top: 1rem;">
+                    💡 仓库包含：知识库问答、校园大屏、电商小程序全栈源码 & json-server mock 示例
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
